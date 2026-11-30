@@ -32,6 +32,7 @@ Don Norman のデザイン原則の言葉を、そのまま原則にする。2�
 
 - **間違いは人のせいではなく、設計のせい。** 間違えにくくし、気づけるようにし、戻せるようにする（Norman 第5章）。
 - **誰でも、どんな状況でも使える。** 障害のある人だけでなく、焦り・疲れ・片手での操作のような、その時だけの制約でも使えるようにする。コントラスト・文字の大きさ・タップ領域・色だけに頼らない区別（形や文字を添える）を守る。
+- **少ないほど伝わる（レス・イズ・モア）。** 1つ足したら、1つ削れないか見る。置く物は、どれも置く理由が言えること。
 
 ---
 
@@ -41,7 +42,9 @@ Norman の人間中心デザインの回し方（観察 → 発想 → 試作 �
 
 ### 1. 観察する
 
-- **誰が**：どんな人が、いつ、どんな状態でこの画面を開くか（例：寝る前、スマホ、疲れている）
+まず、今の実物と、そう作った理由（決めたこと）を読む。足りない所を穴と呼ぶ前に、わざとそうしている可能性を潰す。そのうえで3行を書く。
+
+- **誰が**：どんな人が、いつ、どんな状態でこの画面を開くか。1つの場面に絞らず、幅で書く（例：その日の始まりに開く人。時間も場所も端末もさまざま）
 - **その瞬間の目的**：その人が今したいことを1行で
 - **成功の形**：何が起きたら、この画面が役目を果たしたと言えるか
 
@@ -75,6 +78,7 @@ Norman の人間中心デザインの回し方（観察 → 発想 → 試作 �
 |---|---|---|
 | 原則1〜8 | Interaction Design Foundation, *Who is Don Norman?* https://ixdf.org/literature/topics/don-norman ／ Norman 本人による改訂版の章ごとの要約 https://jnd.org/preface-design-of-everyday-things-revised-edition/ | IxDF の7つ：Visibility・Feedback・Constraints・Mapping・Consistency・Affordances・Signifiers。Norman 本人の要約：シグニファイアは「何ができるかを知覚できる合図」、第3章「頭の中の知識と外界にある知識」、第4章「制約、発見可能性、フィードバック」。改訂版 第2章の末尾に「七つの基本的なデザイン原則」の節があること（目次）。その7つを「見つけられること・フィードバック・概念モデル・アフォーダンス・シグニファイア・対応づけ・制約」とする並びは、二次的な要約でしか確かめていない |
 | 間違いは設計のせい | Norman 本人による要約（同上）第5章 | 「Human Error? No, Bad Design」。エラーをなくす・小さくするための設計 |
+| 少ないほど伝わる | Apple, *Human Interface Guidelines — Design principles*（Simplicity）https://developer.apple.com/design/human-interface-guidelines/design-principles ／ 人生の憲法（GitHub プロフィール）Guiding Principles 3-3 | 良い体験は不要な物を取り除き、どの要素もそこにある理由を持つ |
 | 誰でも、どんな状況でも | W3C, *WCAG 2.2* https://www.w3.org/TR/WCAG22/ ／ Microsoft, *Microsoft Inclusive Design* https://devblogs.microsoft.com/premier-developer/microsoft-inclusive-design/ | 1.4.1・1.4.3・1.4.4・2.5.8。障害を、ずっと続くもの・一時的なもの・その場の状況によるもの、の幅で考える |
 | 進め方1〜4 | Norman 本人による要約（同上）第6章：人間中心デザインの観察・発想・試作・テスト、ダブルダイヤモンド ／ Norman『誰のためのデザイン？』第6章「正しい問題を解決する」（目次）／ Apple, *Human Interface Guidelines — Design principles* https://developer.apple.com/design/human-interface-guidelines/design-principles | 人間中心デザインは観察・発想・試作・テストを繰り返す。ダブルダイヤモンドは、広げて絞るを2回（正しい問題、正しい解）。Apple HIG：Purpose（一番大事なことに集中する） |
 | 進め方3・5 | Ken Kocienda, *Creative Selection*（2018）出版社の紹介 https://www.panmacmillan.com/authors/ken-kocienda/creative-selection/9781529004731 ／ Sachin Rekhi による要約（2018-10-16）https://www.sachinrekhi.com/p/creative-selection-by-ken-kocienda | 進化的なデザインの進め方。試作の段階から早く何度もデモし、デモで選び直す。決める人がセンスでその場で決める。自分たちで毎日使う。責任者を1人に決める |
