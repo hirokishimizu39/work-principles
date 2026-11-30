@@ -10,7 +10,7 @@ paths:
 
 # フロントエンドの憲法（UI/UX）
 
-仕事の憲法（`../CLAUDE.md`）の下で、画面を作る・直す時に使う。
+仕事の憲法（`../AGENTS.md`）の下で、画面を作る・直す時に使う。
 原則は Don Norman『誰のためのデザイン？』（改訂版）のデザイン原則から、進め方は Ken Kocienda『Creative Selection』から持ってきている。
 
 ---
