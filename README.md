@@ -8,8 +8,7 @@ README.md（GitHub プロフィール） … 人生の憲法
  └ AGENTS.md               … 仕事の憲法
      ├ frontend/AGENTS.md  … フロントエンドの憲法（UI/UX）
      ├ backend/AGENTS.md   … バックエンドの憲法（システム設計）
-     ├ rules/              … 領域をまたぐ決まり
-     └ lint.md             … lint で毎回止めている決まりの一覧
+     └ rules/              … 領域をまたぐ決まり
 ```
 
 - 人生の憲法（Mission・Guiding Principles・Values）は [GitHub プロフィール](https://github.com/hirokishimizu39) にある。
