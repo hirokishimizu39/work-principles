@@ -13,4 +13,3 @@ README.md（GitHub プロフィール） … 人生の憲法
 ```
 
 - 人生の憲法（Mission・Guiding Principles・Values）は [GitHub プロフィール](https://github.com/hirokishimizu39) にある。
-- `ChatGPT/` は、ChatGPT のカスタム指示。
