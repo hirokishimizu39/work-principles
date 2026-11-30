@@ -1,13 +1,13 @@
 # work-principles
 
 清水宏樹の仕事の憲法。人と AI のどちらが手を動かしても、同じ品質に届くための原則。
-AI（Claude Code）にもそのまま読ませている。
+Codex や Claude Code などの AI コーディングエージェントも参照できるよう、共通の指示を `AGENTS.md` にまとめている。
 
 ```
 README.md（GitHub プロフィール） … 人生の憲法
- └ CLAUDE.md               … 仕事の憲法
-     ├ frontend/CLAUDE.md  … フロントエンドの憲法（UI/UX）
-     ├ backend/CLAUDE.md   … バックエンドの憲法（システム設計）
+ └ AGENTS.md               … 仕事の憲法
+     ├ frontend/AGENTS.md  … フロントエンドの憲法（UI/UX）
+     ├ backend/AGENTS.md   … バックエンドの憲法（システム設計）
      ├ rules/              … 領域をまたぐ決まり
      └ lint.md             … lint で毎回止めている決まりの一覧
 ```
