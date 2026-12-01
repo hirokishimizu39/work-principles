@@ -1,0 +1,19 @@
+{
+  "versions": {
+    "life": "7463cbe0680eced82302b894f5487b3fcb9710a1",
+    "work": "1c3062f045eb2709c5d8836f900127484aa7b540"
+  },
+  "checked_at": "2026-12-01T07:10:41.088049+00:00",
+  "files": {
+    "life/README.md": "1490852edf8f47b02a32fb8beb97fcf47406c550d53d67556b4353ecf53f19b6",
+    "work/AGENTS.md": "f473f4c09d27ff726b04b38f47d53e1339f2beb06183c15795652d7d7bf9c277",
+    "work/frontend/AGENTS.md": "f0bfa0a354e419a24615ed0402467f10ab9fdde5691a8558b280b2936dc3cdfc",
+    "work/backend/AGENTS.md": "91ef2c6146b1e0b961f3c8808d4320276985ec08ecc57b9208d1a8bffd04dbe6",
+    "work/lint.md": "8e97fbf16b2563facb76cf0857174722db42c746abb49b17b27b3cf995a75bc9",
+    "work/rules/security.md": "901163af76e797964409a351b55883041d8daa9fd0d60ea565b7f61e6a762ebc",
+    "work/rules/coding.md": "cdee5b9e2d91db9748a33f06a8ad0d9ed8f97a319d0a939642cfaa483d2aa019",
+    "work/rules/commenting.md": "8e55550e016f8e1ad82d86420be89bd50dee4a1f3ecd2f0fd70133163c07e77c",
+    "work/rules/testing.md": "31a56deef786a3491bd9c0308db0cf6fd0dcd221274db7b683bfe2b458a53c57",
+    "work/rules/version-control.md": "87d9a047731a1c38370b3a8f79f229a00d350f30f82a80713a0cec73e4b5952f"
+  }
+}
