@@ -37,6 +37,7 @@ REVERT_TITLE = re.compile(r"^\s*revert\b", re.I)
 QUERY = """
 query($q: String!, $cursor: String) {
   search(query: $q, type: ISSUE, first: 20, after: $cursor) {
+    issueCount
     pageInfo { hasNextPage endCursor }
     nodes {
       ... on PullRequest {
@@ -78,6 +79,9 @@ def search_prs(q):
     return _search_prs(q)
 
 
+SEARCH_LIMIT = 1000
+
+
 def _search_prs(q):
     prs, cursor = [], None
     while True:
@@ -85,10 +89,20 @@ def _search_prs(q):
         if cursor:
             args += ["-f", f"cursor={cursor}"]
         data = gh_json(args)["data"]["search"]
+        if data["issueCount"] > SEARCH_LIMIT:
+            sys.exit(f"GitHub の検索は{SEARCH_LIMIT}件までしか返さないため、数えきれません（{data['issueCount']}件）: {q}")
         prs += [n for n in data["nodes"] if n]
         if not data["pageInfo"]["hasNextPage"]:
             break
         cursor = data["pageInfo"]["endCursor"]
+    return prs
+
+
+def search_merged_prs_by_day(base_q, first_day, last_day):
+    prs, day = [], first_day - dt.timedelta(days=1)
+    while day <= last_day + dt.timedelta(days=1):
+        prs += search_prs(f"{base_q} merged:{day.isoformat()}..{day.isoformat()}")
+        day += dt.timedelta(days=1)
     return prs
 
 
@@ -136,11 +150,12 @@ def revert_commits_on_default_branch(repo, since, as_of):
 
 
 def analyze(repo, author, since, until, as_of, followup_days, hub_share):
-    s_date = since.date().isoformat()
-    originals = search_prs(f"repo:{repo} is:pr is:merged author:{author} merged:{s_date}..{until.date().isoformat()}")
+    first_day = since.astimezone(dt.timezone.utc).date()
+    originals = search_merged_prs_by_day(f"repo:{repo} is:pr is:merged author:{author}",
+                                         first_day, until.astimezone(dt.timezone.utc).date())
     originals = [p for p in originals if since <= parse_ts(p["mergedAt"]) <= until]
-    later = search_prs(f"repo:{repo} is:pr is:merged merged:>={s_date}")
-    later = [q for q in later if parse_ts(q["mergedAt"]) <= as_of]
+    later = search_merged_prs_by_day(f"repo:{repo} is:pr is:merged", first_day, as_of.astimezone(dt.timezone.utc).date())
+    later = [q for q in later if since <= parse_ts(q["mergedAt"]) <= as_of]
     hubs = files_most_prs_touch(later, hub_share)
     commit_to_pr = {}
     for p in originals:
