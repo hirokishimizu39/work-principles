@@ -1,5 +1,7 @@
 # Version Control & Code Review
 
+最終更新：2026-12-03
+
 リポジトリに規約（`AGENTS.md`・skills・`docs/` のブランチやコミットの決まり）があればそちらを正本にし、この文書は規約の無い所だけに使う。
 
 ## Commit Rules (NON-NEGOTIABLE)

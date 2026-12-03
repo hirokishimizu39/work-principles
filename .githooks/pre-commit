@@ -1,0 +1,11 @@
+#!/bin/sh
+today=$(date +%F)
+git diff --cached --name-only --diff-filter=ACM -- '*.md' | while IFS= read -r f; do
+  grep -q '^最終更新：' "$f" || continue
+  if ! git diff --quiet -- "$f"; then
+    echo "最終更新を直せませんでした（ステージしていない変更があります）: $f" >&2
+    continue
+  fi
+  perl -pi -e "\$d ||= s/^最終更新：\\d{4}-\\d{2}-\\d{2}/最終更新：$today/" "$f"
+  git add -- "$f"
+done
