@@ -69,7 +69,7 @@ lint で強制しているルールは [lint.md](lint.md) を参照。
 | `frontend/AGENTS.md` | UI/UX の原則と進め方 | 画面・見た目・文言を作る、直す時 |
 | `backend/AGENTS.md` | システム設計の原則・決め方 | テーブル・API・ドメインの概念・外部サービスを設計する時 |
 | `rules/coding.md` | どの言語でも守るコードの書き方 | コードを書く時 |
-| `rules/commenting.md` | コード・テスト・コミット・コメントの書き分けと、コメントを書く場面 | コードを書く時 |
+| `rules/commenting.md` | コメントは原則書かない。コード・テスト・コミット・ADR の書き分け | コードを書く時 |
 | `rules/testing.md` | テストの書き方 | テストを書く時 |
 | `rules/version-control.md` | コミットと PR の大きさ・書き方 | コミット・PR を作る時 |
 | `rules/security.md` | 秘密・入力の検証・認証と認可 | いつも |

@@ -55,5 +55,5 @@
 - [ ] Solves stated problem
 - [ ] Tests pass + adequate coverage
 - [ ] No structural defects / security vulnerabilities
-- [ ] WHY NOT comments present for triggers
+- [ ] No comments except the allowed kinds (see rules/commenting.md)
 - [ ] No debug logs/commented code
