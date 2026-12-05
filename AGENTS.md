@@ -10,8 +10,8 @@ README.md（GitHub プロフィール） … 人生の憲法（Mission・Guiding
  └ AGENTS.md               … 仕事の憲法（このファイル）
      ├ frontend/AGENTS.md  … フロントエンドの憲法（UI/UX）
      ├ backend/AGENTS.md   … バックエンドの憲法（システム設計）
-     ├ slides/AGENTS.md    … スライドの憲法（資料の作り方と見直し）
-     └ rules/              … 領域をまたぐ決まり（コード・コメント・テスト・バージョン管理・セキュリティ）
+     ├ rules/              … 領域をまたぐ決まり（コード・コメント・テスト・バージョン管理・セキュリティ）
+     └ skills/slide/SKILL.md … スライド・資料の作り方と見直し（skill）
 ```
 
 ---
@@ -76,7 +76,6 @@ lint で強制しているルールは [lint.md](lint.md) を参照。
 | `rules/testing.md` | テストの書き方 | テストを書く時 |
 | `rules/version-control.md` | コミットと PR の大きさ・書き方 | コミット・PR を作る時 |
 | `rules/security.md` | 秘密・入力の検証・認証と認可 | いつも |
-| `slides/AGENTS.md` | スライド・資料の作り方と見直しの表 | スライド・資料を作る時 |
 | `safe-agent-merge/README.md` | エージェントにマージを任せる範囲と、その条件 | AI にマージを任せる範囲を決める時・関門を進める時 |
 
 ---
