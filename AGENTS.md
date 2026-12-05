@@ -78,6 +78,8 @@ lint で強制しているルールは [lint.md](lint.md) を参照。
 | `rules/security.md` | 秘密・入力の検証・認証と認可 | いつも |
 | `safe-agent-merge/README.md` | エージェントにマージを任せる範囲と、その条件 | AI にマージを任せる範囲を決める時・関門を進める時 |
 
+スライド・資料を作る時は、skill の `skills/slide/SKILL.md` を使う。
+
 ---
 
 ## 出典（一次情報）
