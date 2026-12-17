@@ -1,6 +1,6 @@
 # AGENTS.md — 仕事の憲法
 
-最終更新：2026-12-08
+最終更新：2026-12-17
 
 人と AI のどちらが手を動かしても、同じ品質に届くための原則。
 ここには、どの領域でも変わらないことだけを書く。領域ごとの原則は下の階層にあり、その領域の仕事をする時だけ読む。
@@ -11,7 +11,10 @@ README.md（GitHub プロフィール） … 人生の憲法（Mission・Guiding
      ├ frontend/AGENTS.md  … フロントエンドの憲法（UI/UX）
      ├ backend/AGENTS.md   … バックエンドの憲法（システム設計）
      ├ rules/              … 領域をまたぐ決まり（コード・コメント・テスト・バージョン管理・セキュリティ）
-     └ skills/slide/SKILL.md … スライド・資料の作り方と見直し（skill）
+     └ skills/             … 仕事の型（skill）
+         ├ slide/          … スライド・資料の作り方と見直し
+         ├ adr/            … ADR の書き方（出典・可逆性・見直しの条件）
+         └ design-review/  … 実装前の設計レビュー（保守性・規模と運用・代替案）
 ```
 
 ---
@@ -103,7 +106,7 @@ lint で強制しているルールは [lint.md](lint.md) を参照。
 | `rules/security.md` | 秘密・入力の検証・認証と認可 | いつも |
 | `safe-agent-merge/README.md` | エージェントにマージを任せる範囲と、その条件 | AI にマージを任せる範囲を決める時・関門を進める時 |
 
-スライド・資料を作る時は、skill の `skills/slide/SKILL.md` を使う。
+skill は `skills/` にある。スライド・資料を作る時は `slide`、ADR を書く時は `adr`、実装に取りかかる前に設計を見直す時は `design-review` を使う。
 
 ---
 

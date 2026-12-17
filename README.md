@@ -9,7 +9,10 @@ README.md（GitHub プロフィール） … 人生の憲法
      ├ frontend/AGENTS.md  … フロントエンドの憲法（UI/UX）
      ├ backend/AGENTS.md   … バックエンドの憲法（システム設計）
      ├ rules/              … 領域をまたぐ決まり
-     └ skills/slide/SKILL.md … スライド・資料の作り方と見直し（skill）
+     └ skills/             … 仕事の型（skill）
+         ├ slide/          … スライド・資料の作り方と見直し
+         ├ adr/            … ADR の書き方（出典・可逆性・見直しの条件）
+         └ design-review/  … 実装前の設計レビュー（保守性・規模と運用・代替案）
 ```
 
 - 人生の憲法（Mission・Guiding Principles・Values）は [GitHub プロフィール](https://github.com/hirokishimizu39) にある。
