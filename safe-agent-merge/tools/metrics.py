@@ -82,6 +82,10 @@ def search_prs(q):
 SEARCH_LIMIT = 1000
 
 
+class TooManyResults(Exception):
+    pass
+
+
 def _search_prs(q):
     prs, cursor = [], None
     while True:
@@ -90,7 +94,7 @@ def _search_prs(q):
             args += ["-f", f"cursor={cursor}"]
         data = gh_json(args)["data"]["search"]
         if data["issueCount"] > SEARCH_LIMIT:
-            sys.exit(f"GitHub の検索は{SEARCH_LIMIT}件までしか返さないため、数えきれません（{data['issueCount']}件）: {q}")
+            raise TooManyResults(f"GitHub の検索は{SEARCH_LIMIT}件までしか返さないため、数えきれません（{data['issueCount']}件）: {q}")
         prs += [n for n in data["nodes"] if n]
         if not data["pageInfo"]["hasNextPage"]:
             break
@@ -98,10 +102,23 @@ def _search_prs(q):
     return prs
 
 
+def search_merged_prs_between(base_q, first_second, last_second):
+    try:
+        return search_prs(f"{base_q} merged:{first_second:%Y-%m-%dT%H:%M:%SZ}..{last_second:%Y-%m-%dT%H:%M:%SZ}")
+    except TooManyResults as e:
+        if first_second == last_second:
+            sys.exit(str(e))
+    half = dt.timedelta(seconds=int((last_second - first_second).total_seconds()) // 2)
+    middle = first_second + half
+    return (search_merged_prs_between(base_q, first_second, middle)
+            + search_merged_prs_between(base_q, middle + dt.timedelta(seconds=1), last_second))
+
+
 def search_merged_prs_by_day(base_q, first_day, last_day):
     prs, day = [], first_day - dt.timedelta(days=1)
     while day <= last_day + dt.timedelta(days=1):
-        prs += search_prs(f"{base_q} merged:{day.isoformat()}..{day.isoformat()}")
+        midnight = dt.datetime.combine(day, dt.time(), dt.timezone.utc)
+        prs += search_merged_prs_between(base_q, midnight, midnight + dt.timedelta(days=1, seconds=-1))
         day += dt.timedelta(days=1)
     return prs
 
