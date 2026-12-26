@@ -15,4 +15,6 @@ README.md（GitHub プロフィール） … 人生の憲法
          └ design-review/  … 実装前の設計レビュー（保守性・規模と運用・代替案）
 ```
 
+`cloud/` は原則ではなく、Cloud で動く AI の設定の置き場。
+
 - 人生の憲法（Mission・Guiding Principles・Values）は [GitHub プロフィール](https://github.com/hirokishimizu39) にある。
