@@ -29,7 +29,7 @@ Claude Cloud・Codex Cloud などで作業する AI が、始める前に全文�
 - 手で動かす反映（リリース・本番への反映・migration の適用など）をしない。
 - 鍵・環境変数の値・お客様の情報を、画面・ログ・コミット・PR に書かない。
 - ほかの人の PR や Issue に、書き込み・変更をしない。
-- 許可待ちで止まる操作をしない：予約（trigger）の作成・変更・削除、claude-code-remote の道具、PR の購読、`~/.claude` の下を Bash で触ること、`rm`・`rmdir`・`pkill`。
+- 許可待ちで止まるので使わない：予約（trigger）の操作、claude-code-remote の道具、PR の購読、`~/.claude` の下への Bash、`rm`・`rmdir`・`pkill`。
 - 裏に見張りを残したまま、返事を終えない。
 
 ## コミットと PR
@@ -46,41 +46,11 @@ Claude Cloud・Codex Cloud などで作業する AI が、始める前に全文�
 - PR の番号・URL・head の SHA
 - checks の結果、自動レビューの結果、未解決のスレッドの数
 - 選んだ形とその理由、確かめていないこと、範囲の外で見つけたこと
+- 最後の行には、頼まれたことを終えたら「【完了】」、終えられずに終わる時は「【止まった】」とだけ書く。終わった知らせが、この行で結果を決める。
 
-## マージまで持つ（依頼文に「マージまで持つ」とある時だけ）
+## 必要な時だけ読む
 
-どの段まで開いているかは、依頼文に書いてある。書いていなければマージしない。
+依頼文に次の言葉がある時だけ、その URL を `curl -fsSL --max-time 10` で全文読んで従う。
 
-1. PR を開いたら、このセッションのまま、CI とリポジトリの自動レビュー（Codex bot）を10分ほど待つ。来なければ、PR に「@codex review」とコメントして頼む。
-2. 指摘（P1・P2）、落ちた check、衝突を直して push する。直したコミットにもう一度レビューを頼んで待つ。直した指摘のスレッドは resolve にする。
-3. マージの直前に、次をすべて確かめる。1つでも欠けたらマージしない。
-   - 必須の checks が全部成功している。
-   - Codex のまとめのコメントにある `codex-review-state` の `commit_sha` が今の head と同じで、`has_any_findings` が false。
-   - 未解決のスレッドが0（`gh api graphql` の `reviewThreads` で、`isResolved` が false の物を数える）。別のレビューが PASS でも、残っていれば先に直す。
-   - low-risk.md の最新を全文読み、この PR が対象で、条件をすべて満たしている。
-4. `gh pr merge` でマージする（squash などはリポジトリの決まりに従う）。
-5. すぐに、ほかの作業の前に、次の形のコメントを PR に残す。1行目は言い換えない（この印で数えるため）。
-
-   ```
-   low-risk.md の条件で、作ったセッションがマージした。
-   - 段：段◯（何の直しか）
-   - 見た head：<マージした head の SHA>
-   - レビューした者：Codex、または別の Claude（結果と、P1・P2 の数）
-   - 必須 checks：<名前>が全部成功
-   ```
-
-6. 報告に、マージした時刻（JST）・よくなる数字・戻し方を足す。
-
-条件を満たせない・対象外・当てはまるか迷う時は、マージせずに終え、理由を PR のコメントと報告に書く。
-
-## 本人に見せる HTML（依頼文に「本人に見せる HTML」とある時だけ）
-
-- リポジトリの外（例：`~/reports/<名前>.html`）に作る。コミットしない。PR に混ぜない。外に公開しない（gist や共有のページも使わない）。
-- 画像も中に埋め込み、外の読み込み（CDN など）を使わず、1ファイルで開ける形にする。
-- できたら、次の1行で送る。`ORCA_WEBHOOK_URL` は環境に入っている。値は書き出さない。
-
-  ```
-  python3 -c 'import base64,json,os,sys,urllib.request as u;f,t=sys.argv[1],sys.argv[2];d={"kind":"html_report","title":t,"filename":os.path.basename(f),"session_id":os.environ.get("CLAUDE_CODE_REMOTE_SESSION_ID",""),"item":sys.argv[3] if len(sys.argv)>3 else "","html_b64":base64.b64encode(open(f,"rb").read()).decode()};u.urlopen(u.Request(os.environ["ORCA_WEBHOOK_URL"],json.dumps(d).encode(),{"Content-Type":"application/json"}),timeout=20);print("sent")' <HTML のパス> '<題>' '<依頼文にある項目番号>'
-  ```
-
-- 「sent」と出たら、報告に「本人に見せる HTML を送った：<題>」と書く。送れなかったら、出た文を報告に書く（URL は消す）。
+- 「マージまで持つ」：https://raw.githubusercontent.com/hirokishimizu39/work-principles/main/cloud/merge.md 。読めなければマージしない。
+- 「本人に見せる HTML」：https://raw.githubusercontent.com/hirokishimizu39/work-principles/main/cloud/html-report.md 。読めなければ送らない。

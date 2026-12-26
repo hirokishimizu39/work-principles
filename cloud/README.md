@@ -6,7 +6,9 @@
 
 | ファイル | 中身 | 読む・走らせる物 |
 |---|---|---|
-| `AGENTS.md` | Cloud で作業する AI の決まり。9,000字までにする | どの AI も、始める時 |
+| `AGENTS.md` | Cloud で作業する AI の決まりのうち、毎回要る物だけ。9,000字までにする | どの AI も、始める時 |
+| `merge.md` | PR を作ったセッションが、マージまで持つ時の手順 | 依頼文に「マージまで持つ」とある時だけ |
+| `html-report.md` | 本人に見せる HTML の作り方と送り方 | 依頼文に「本人に見せる HTML」とある時だけ |
 | `start.sh` | 決まりを AI に渡し、終わった知らせを置く | Claude の SessionStart hook |
 | `notify-orca.sh` | 終わったことを Orca に知らせる | Claude の Stop hook |
 | `setup-claude.sh` | Claude Cloud の Setup script に貼る文 | 環境を作る時に一度だけ |
