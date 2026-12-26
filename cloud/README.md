@@ -17,5 +17,5 @@
 - 公開リポジトリなので、メールアドレス・URL の値・鍵・社内の事情は書かない。次の物は環境変数に入れる。
   - `ORCA_WEBHOOK_URL`：終わった知らせの送り先
   - `GIT_AUTHOR_NAME`・`GIT_AUTHOR_EMAIL`・`GIT_COMMITTER_NAME`・`GIT_COMMITTER_EMAIL`：コミットの作者
-- `raw.githubusercontent.com` に届くようにする。Codex Cloud では、許可するドメインに足す。
+- 許可するドメインに、`ORCA_WEBHOOK_URL` の送り先を足す（無いと、作業は進むが終わった知らせが届かない）。Codex Cloud では `raw.githubusercontent.com` も足す。
 - `start.sh` と `notify-orca.sh` は、main に入れると次のセッションでそのまま走る。直す時は特によく見る。
